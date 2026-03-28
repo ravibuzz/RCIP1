@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado Médico: Raciocínio Clínico, Dermatologia e Endócrino</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        .radio-custom:checked + label {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+        .correct-answer {
+            border-color: #22c55e !important;
+            background-color: #f0fdf4 !important;
+            color: #166534 !important;
+        }
+        .wrong-answer {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+            color: #991b1b !important;
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Header Fixo -->
+    <header class="bg-blue-800 text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-xl font-bold">Simulado: Provas de Residência & ENARE</h1>
+                <p class="text-sm text-blue-200">Raciocínio Clínico, Dermatologia e Endocrinologia</p>
+            </div>
+            <div class="bg-blue-900 px-4 py-2 rounded-lg font-semibold flex items-center gap-2">
+                <span>Acertos:</span>
+                <span id="score-display" class="text-2xl text-green-400">0</span>
+                <span class="text-blue-300">/ 18</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Container Principal -->
+    <main class="max-w-4xl mx-auto px-4 py-8" id="quiz-container">
+        <!-- As questões serão injetadas aqui via JavaScript -->
+    </main>
+
+    <footer class="text-center py-8 text-slate-500 text-sm">
+        <p>Bons estudos e excelente prova!</p>
+    </footer>
+
+    <script>
+        // Dados das questões
+        const questions = [
+            {
+                area: "Área 1: Raciocínio Clínico e Tomada de Decisão",
+                text: "Um médico recém-formado atende uma paciente de 68 anos no pronto-socorro. A paciente relata: 'Doutor, de uns dias para cá, sinto meu peito apertar muito quando varro a casa, e minhas pernas estão muito inchadas, a ponto de a marca da meia não sumir'. Ao registrar o caso no prontuário e apresentá-lo ao preceptor, o médico descreve: 'Paciente idosa evoluindo com dor torácica opressiva aos esforços e edema de membros inferiores'. O processo cognitivo em que o profissional transforma a narrativa leiga em uma representação médica estruturada, selecionando dados e atribuindo-lhes significado clínico anatômico e sindrômico, é denominado:",
+                options: [
+                    "A) Elaboração de heurística de disponibilidade.",
+                    "B) Transdução linguística semiótica.",
+                    "C) Fechamento prematuro do diagnóstico.",
+                    "D) Aplicação do viés de ancoragem.",
+                    "E) Estruturação de illness script fisiopatológico."
+                ],
+                correctIndex: 1,
+                comment: "A alternativa correta é a **B**. O processo em que a fala do paciente (dados brutos do encontro clínico) é selecionada, reinterpretada e transformada em linguagem médica (ex: 'falta de ar' vira dispneia) é a **transdução linguística semiótica**. Não é mera tradução, pois já envolve interpretação clínica. As demais alternativas listam vieses e estruturas que ocorrem em outras fases do raciocínio."
+            },
+            {
+                area: "Área 1: Raciocínio Clínico e Tomada de Decisão",
+                text: "Durante um plantão noturno movimentado, um médico atende um jovem de 22 anos que chega queixando-se de falta de ar e dor no peito. O paciente está visivelmente ansioso, sudoreico e relata ter brigado com a namorada há poucas horas. Imediatamente, o médico assume tratar-se de uma crise de ansiedade aguda, prescreve um ansiolítico e deixa o paciente em observação. Horas depois, a enfermagem relata que o paciente piorou, e um raio-X de tórax (solicitado na troca de plantão) revela um pneumotórax espontâneo extenso. O erro diagnóstico neste cenário ocorreu predominantemente devido a uma distorção sistemática do julgamento. Qual foi o viés cognitivo principal empregado pelo primeiro médico?",
+                options: [
+                    "A) Viés de Ancoragem.",
+                    "B) Viés de Confirmação.",
+                    "C) Heurística da Disponibilidade.",
+                    "D) Heurística da Representatividade.",
+                    "E) Viés de Retrospectiva."
+                ],
+                correctIndex: 0,
+                comment: "A alternativa correta é a **A**. O **viés de ancoragem** ocorre quando o profissional 'fixa' (ancora) prematuramente em uma hipótese inicial (ansiedade, devido ao nervosismo do paciente) e passa a interpretar (ou ignorar) o restante do caso com base nela. A letra B (Confirmação) é buscar ativamente dados para provar o que se acha; a letra C (Disponibilidade) tem a ver com o que foi visto recentemente; a letra D (Representatividade) é julgar pelo estereótipo."
+            },
+            {
+                area: "Área 1: Raciocínio Clínico e Tomada de Decisão",
+                text: "Uma preceptora de clínica médica discute com seus internos a importância de não apenas decorar listas de sintomas, mas de organizar o conhecimento mentalmente em 'roteiros' práticos. Ela pede que um aluno descreva a insuficiência cardíaca descompensada. O aluno responde: 'Costuma ocorrer em idosos com hipertensão prévia; o problema central é a falha de bomba que gera congestão; e o paciente se apresenta com dispneia, ortopneia e estertores crepitantes, sendo o BNP elevado uma pista importante'. A estrutura mental descrita pelo aluno, que reúne predisposição, falha fisiopatológica e consequências clínicas para rápido reconhecimento de padrões, é conhecida como:",
+                options: [
+                    "A) Processamento Dual.",
+                    "B) Raciocínio Hipotético-Dedutivo.",
+                    "C) Transdução Semiótica.",
+                    "D) Illness Script.",
+                    "E) Viés de Expectativa."
+                ],
+                correctIndex: 3,
+                comment: "A alternativa correta é a **D**. O **Illness Script** (roteiro de doença) é uma estrutura mental clínica que organiza o conhecimento em eixos (condições predisponentes, mecanismo fisiopatológico e manifestações/pistas discriminatórias). Isso permite a rápida evocação e comparação quando frente ao paciente."
+            },
+            {
+                area: "Área 1: Raciocínio Clínico e Tomada de Decisão",
+                text: "Na teoria da decisão médica, o raciocínio diagnóstico é frequentemente explicado através do modelo de Processamento Dual. Considere duas situações clínicas:\n\nSituação I: Um dermatologista experiente bate o olho em uma lesão facial e, em segundos, diagnostica um carcinoma basocelular.\nSituação II: Um clínico recebe um paciente com febre de origem obscura, perda de peso e hepatoesplenomegalia, necessitando solicitar exames sequenciais, cruzar dados epidemiológicos e elencar diagnósticos diferenciais ao longo de dias.\n\nSobre os sistemas cognitivos envolvidos nessas situações, assinale a alternativa correta:",
+                options: [
+                    "A) A Situação I exemplifica o Sistema 2, que é rápido, intuitivo e baseado no reconhecimento de padrões visuais.",
+                    "B) A Situação II exemplifica o Sistema 1, que entra em ação quando há conflito de dados e exige maior controle cognitivo.",
+                    "C) O Sistema 1 é analítico e deliberado, sendo preferível em cenários de emergência para evitar qualquer margem de erro.",
+                    "D) A Situação I reflete o uso do Sistema 1, onde a comparação com scripts prévios consolidados permite um diagnóstico quase instantâneo.",
+                    "E) Os Sistemas 1 e 2 são mutuamente excludentes, de modo que o clínico experiente abandona o Sistema 2 ao longo de sua carreira."
+                ],
+                correctIndex: 3,
+                comment: "A alternativa correta é a **D**. Pelo modelo de Processamento Dual, a Situação I usa o **Sistema 1** (rápido, automático, heurístico, baseado em reconhecimento visual de padrões e scripts prévios). A Situação II usa o **Sistema 2** (lento, analítico, deliberado). A alternativa A inverte os conceitos. A B descreve o Sistema 2, mas o rotula de 1. A C erra ao dizer que o 1 é analítico. A E está incorreta porque os sistemas são complementares, e o médico experiente utiliza ambos conforme o contexto exige."
+            },
+            {
+                area: "Área 1: Raciocínio Clínico e Tomada de Decisão",
+                text: "Um médico atua em uma Unidade Básica de Saúde durante um grande surto epidêmico de dengue na sua cidade, atendendo dezenas de casos confirmados diariamente. Ao final do dia, ele atende um paciente com febre, mialgia intensa e tosse produtiva purulenta. Ignorando o sintoma respiratório que sugeriria uma infecção bacteriana, o médico rapidamente diagnostica 'dengue clássica' e orienta apenas hidratação. O atalho mental rápido utilizado por esse profissional, no qual diagnósticos recentemente vistos ou emocionalmente marcantes vêm mais facilmente à mente e parecem mais prováveis do que realmente são, define a:",
+                options: [
+                    "A) Heurística da Disponibilidade.",
+                    "B) Heurística da Representatividade.",
+                    "C) Viés de Expectativa.",
+                    "D) Transdução Prematura.",
+                    "E) Ancoragem Analítica."
+                ],
+                correctIndex: 0,
+                comment: "A alternativa correta é a **A**. A **heurística da disponibilidade** dita que um diagnóstico que foi visto recentemente, com frequência (surto de dengue) ou que gerou grande impacto emocional, é evocado mais rapidamente na mente, parecendo estatisticamente mais provável ao médico do que realmente é diante de um quadro que destoe ligeiramente."
+            },
+            {
+                area: "Área 1: Raciocínio Clínico e Tomada de Decisão",
+                text: "Uma mulher de 32 anos, praticante de crossfit, sem comorbidades conhecidas, dá entrada na emergência com dor torácica retroesternal opressiva e intensa, irradiada para o braço esquerdo, acompanhada de sudorese fria. O médico plantonista, ao avaliar a idade e o porte atlético da paciente, descarta imediatamente a hipótese de Infarto Agudo do Miocárdio (IAM) com a justificativa de que 'ela não tem o perfil clássico para infartar', diagnosticando o quadro como dor muscular e prescrevendo AINEs. Ao descartar a doença grave apenas por a paciente não se encaixar no estereótipo clássico da patologia, o médico incorreu na:",
+                options: [
+                    "A) Heurística da Disponibilidade.",
+                    "B) Viés de Confirmação.",
+                    "C) Heurística da Representatividade.",
+                    "D) Estruturação falha do Sistema 2.",
+                    "E) Transdução Sintomática."
+                ],
+                correctIndex: 2,
+                comment: "A alternativa correta é a **C**. Ao julgar que a paciente 'não parece o perfil' ou não possui a imagem típica da doença, o médico foi vítima da **heurística da representatividade**, ignorando a apresentação real da clínica porque a paciente foge do estereótipo etário/físico clássico de infarto."
+            },
+            {
+                area: "Área 2: Sistema Tegumentar (Dermatologia)",
+                text: "Paciente masculino, 45 anos, procura ambulatório de dermatologia queixando-se de lesões avermelhadas e descamativas na pele, associadas a dor nas articulações das mãos. Ao exame físico, observam-se placas eritemato-escamosas bem delimitadas, com escamas prateadas micáceas localizadas em cotovelos, joelhos e região sacral. A curetagem metódica da lesão revela pontos de sangramento (rocio sangrento). O exame das unhas demonstra depressões cupuliformes (pitting). Considerando a principal hipótese diagnóstica, assinale a alternativa que descreve corretamente a fisiopatologia e o achado do exame físico descrito:",
+                options: [
+                    "A) Doença infecciosa mediada por linfócitos B; o sangramento à curetagem é conhecido como Sinal da Vela.",
+                    "B) Doença inflamatória crônica imunomediada com predomínio de citocinas IL-17 e IL-23; o rocio sangrento é denominado Sinal de Auspitz.",
+                    "C) Neoplasia cutânea de baixo grau; as lesões em cotovelos são características do fenômeno de pathergy.",
+                    "D) Doença autoimune associada ao lúpus; o sangramento é secundário à fragilidade vascular (Sinal de Nikolsky).",
+                    "E) Piodermite profunda causada por S. aureus; o achado clássico ao histopatológico é o microabscesso de Munro."
+                ],
+                correctIndex: 1,
+                comment: "A alternativa correta é a **B**. A psoríase é uma doença inflamatória crônica imunomediada (via células T e citocinas IL-17 e IL-23). O sangramento puntiforme ao se remover as escamas da placa é o epônimo **Sinal de Auspitz** (rocio sangrento). A letra A erra na célula (T e não B) e inverte o sinal. A C erra ao chamar de neoplasia e o pathergy é típico do Behçet/Pioderma Gangrenoso. A D cita Nikolsky, típico de pênfigo. A E descreve histopatologia da psoríase, mas a chama erroneamente de piodermite."
+            },
+            {
+                area: "Área 2: Sistema Tegumentar (Dermatologia)",
+                text: "Agricultor, 62 anos, pele clara (fototipo II), comparece à consulta com queixa de uma 'ferida' no nariz que vem crescendo lentamente há cerca de dois anos, com episódios de sangramento espontâneo e que nunca cicatriza por completo. Nega dor ou outros sintomas sistêmicos. Ao exame dermatológico, nota-se uma pápula nodular de bordas elevadas, brilho perolado, com a presença de finos vasos arboriformes (telangiectasias) na superfície e uma pequena ulceração central. Sobre essa condição, é correto afirmar:",
+                options: [
+                    "A) Trata-se do tumor maligno menos comum na espécie humana, sendo a via linfática a sua principal forma de metástase.",
+                    "B) O diagnóstico diferencial principal inclui a ceratose actínica hipertrófica, e o tumor tem origem nas células escamosas da epiderme.",
+                    "C) A lesão tem origem nas células da camada basal da epiderme, sendo o tumor cutâneo maligno mais frequente, com crescimento lento e baixa letalidade.",
+                    "D) Trata-se de um melanoma amelanótico clássico, exigindo pesquisa imediata do linfonodo sentinela devido ao alto risco metastático.",
+                    "E) A terapia de escolha, independentemente da localização anatômica na face, é a aplicação exclusiva de Imiquimod tópico."
+                ],
+                correctIndex: 2,
+                comment: "A alternativa correta é a **C**. O Carcinoma Basocelular (CBC) deriva da camada basal da epiderme, é o tumor maligno mais comum da pele, tem crescimento lento, quase não metastatiza (baixa letalidade) e classicamente surge como um nódulo perolado com telangiectasias e úlcera central (ulcus rodens). A A está falsa pois é o mais comum e raramente dá metástase. A B descreve a origem do Espinocelular (CEC). A D está errada quanto à lesão. A E erra pois o padrão-ouro é cirúrgico, o Imiquimod é para lesões superficiais."
+            },
+            {
+                area: "Área 2: Sistema Tegumentar (Dermatologia)",
+                text: "Paciente do sexo feminino, 35 anos, professora, relata aparecimento de placas avermelhadas no rosto e couro cabeludo há 6 meses, que pioram substancialmente após exposição solar (fotossensibilidade). Relata também queda de cabelo e dores articulares esporádicas. Ao exame físico, observam-se lesões eritematosas no rosto que caracterizam um rash malar, notando-se, contudo, que a vermelhidão poupa o sulco nasolabial. Não há úlceras orais no momento. Baseado na hipótese mais provável, qual o achado esperado na biópsia cutânea e o tratamento sistêmico de primeira linha?",
+                options: [
+                    "A) Acantose com hiperqueratose; uso de corticoide sistêmico em altas doses.",
+                    "B) Imunofluorescência direta positiva (banda lúpica); uso de antimaláricos como a Hidroxicloroquina.",
+                    "C) Presença de microabscessos de Munro; início de imunobiológicos anti-TNF.",
+                    "D) Infiltrado piogranulomatoso na derme; tratamento com Itraconazol prolongado.",
+                    "E) Células gigantes multinucleadas de Langhans; fototerapia ultravioleta B (UVB-nb)."
+                ],
+                correctIndex: 1,
+                comment: "A alternativa correta é a **B**. A descrição clínica de lesões fotossensíveis com rash malar poupando o sulco nasolabial é clássica do Lúpus Eritematoso Cutâneo Agudo/LES. Na biópsia, a Imunofluorescência Direta (IFD) mostra a banda lúpica. O tratamento sistêmico de primeira linha baseia-se em antimaláricos como a Hidroxicloroquina."
+            },
+            {
+                area: "Área 2: Sistema Tegumentar (Dermatologia)",
+                text: "Homem de 28 anos, biólogo, com histórico de expedição em área de mata fechada há três meses, procura atendimento por apresentar uma ferida indolor no antebraço direito que surgiu há quatro semanas. Ao exame, nota-se uma úlcera de bordas elevadas e infiltradas, descrita pelo médico como 'em moldura de quadro', com fundo granuloso avermelhado. Linfonodos epitrocleares estão palpáveis. O teste de intradermorreação de Montenegro foi positivo. Diante do quadro, a medicação parenteral clássica de escolha e o agente etiológico provável são, respectivamente:",
+                options: [
+                    "A) Itraconazol oral; Sporothrix schenckii.",
+                    "B) Anfotericina B; Pseudomonas aeruginosa.",
+                    "C) Penicilina G Benzatina; Treponema pallidum.",
+                    "D) Glucantime (Antimonial pentavalente); protozoário do gênero Leishmania.",
+                    "E) Cefalexina; Streptococcus pyogenes."
+                ],
+                correctIndex: 3,
+                comment: "A alternativa correta é a **D**. A Leishmaniose Cutânea clássica apresenta-se como úlcera indolor, de fundo granuloso e bordas elevadas/infiltradas ('em moldura de quadro'). O teste diagnóstico de apoio é a Intradermorreação de Montenegro. O tratamento parenteral de escolha é o Antimonial pentavalente (Glucantime)."
+            },
+            {
+                area: "Área 2: Sistema Tegumentar (Dermatologia)",
+                text: "Um médico veterinário de 40 anos é atendido com múltiplas lesões no membro superior esquerdo. Relata que foi arranhado por um gato doente há duas semanas. A lesão inicial, no dorso da mão, ulcerou. Posteriormente, percebeu o surgimento de nódulos endurecidos e avermelhados ascendendo pelo braço, seguindo o trajeto venoso/linfático, caracterizando um padrão 'em rosário'. Realizada biópsia, o histopatológico evidenciou reação inflamatória granulomatosa e supurativa (piogranulomatosa). Qual a conduta terapêutica de escolha para a forma clínica apresentada?",
+                options: [
+                    "A) Amoxicilina com Clavulanato por 14 dias, visando cobertura para bactérias da cavidade oral felina.",
+                    "B) Excisão cirúrgica de todas as lesões nodulares com margens de segurança.",
+                    "C) Itraconazol 100 a 200 mg/dia por um período prolongado, mantido mesmo após a cura clínica inicial.",
+                    "D) Corticoterapia sistêmica associada a imunossupressores para conter o infiltrado linfocítico.",
+                    "E) Iodeto de potássio em altas doses associado obrigatoriamente à Anfotericina B venosa."
+                ],
+                correctIndex: 2,
+                comment: "A alternativa correta é a **C**. A clínica de ferida após arranhadura de gato, seguida de lesões nodulares/ulceradas ascendentes no trajeto linfático ('em rosário'), é patognomônica da forma cutâneo-linfática da Esporotricose. O histopatológico evidencia padrão piogranulomatoso. O tratamento de eleição é o Itraconazol oral (100-200mg/dia) mantido por semanas após a cura clínica para evitar recidiva."
+            },
+            {
+                area: "Área 2: Sistema Tegumentar (Dermatologia)",
+                text: "Paciente diabético, com controle glicêmico irregular, queixa-se de feridas dolorosas nas pernas após ter coçado picadas de inseto devido à má higiene local. Ao exame, visualizam-se úlceras profundas, de bordas bem delimitadas (aspecto em 'saca-bocado'), recobertas por uma crosta espessa, aderente e de coloração amarelada (melicérica). As lesões acometem a derme profunda. O diagnóstico clínico mais adequado e o manejo inicial preconizado são:",
+                options: [
+                    "A) Impetigo bolhoso; tratamento apenas com mupirocina tópica.",
+                    "B) Ectima gangrenoso; internação em UTI para antibioticoterapia venosa direcionada à Pseudomonas.",
+                    "C) Ectima; limpeza local, remoção das crostas e antibioticoterapia sistêmica (ex: Cefalexina).",
+                    "D) Carcinoma espinocelular ulcerado; biópsia excisional imediata de todas as lesões.",
+                    "E) Leishmaniose cutânea; pesquisa direta de parasita e início de antimonial pentavalente."
+                ],
+                correctIndex: 2,
+                comment: "A alternativa correta é a **C**. O quadro de úlcera com bordas profundas ('em saca-bocado') recoberta por crosta melicérica e espessa é típico de Ectima, uma piodermite profunda (diferente do impetigo, que é superficial) causada por S. pyogenes ou S. aureus. O tratamento exige limpeza, remoção de crostas e antibioticoterapia sistêmica ativa para esses germes (ex: Cefalexina)."
+            },
+            {
+                area: "Área 3: Endocrinologia e Metabolismo",
+                text: "Paciente do sexo feminino, 55 anos, IMC = 32 kg/m², procura seu médico para exames de rotina. Ela apresenta circunferência abdominal de 90 cm e PA medida no consultório de 138x88 mmHg. Seus exames laboratoriais revelam Glicemia de jejum de 105 mg/dL, Triglicerídeos de 160 mg/dL e HDL-c de 45 mg/dL. Segundo os critérios do NCEP ATP III para Síndrome Metabólica, assinale a avaliação correta para esta paciente:",
+                options: [
+                    "A) A paciente não fecha critérios para Síndrome Metabólica pelo NCEP ATP III, pois este exige que a resistência à insulina seja o critério obrigatório.",
+                    "B) A paciente tem Síndrome Metabólica pelo NCEP ATP III, pois apresenta pelo menos 3 critérios preenchidos: circunferência abdominal aumentada, triglicerídeos elevados e glicemia de jejum alterada.",
+                    "C) Pelo NCEP ATP III, a paciente apresenta apenas dois critérios alterados (circunferência abdominal e IMC), não caracterizando o diagnóstico.",
+                    "D) A paciente só teria o diagnóstico de Síndrome Metabólica confirmado se a sua PA fosse ≥ 140x90 mmHg.",
+                    "E) O HDL-c da paciente é considerado 'Desejável' pelas diretrizes atuais, invalidando-o como fator de risco na Síndrome Metabólica."
+                ],
+                correctIndex: 1,
+                comment: "A alternativa correta é a **B**. Pelo NCEP ATP III, o diagnóstico de Síndrome Metabólica não tem critério obrigatório, bastando a presença de 3 ou mais dos 5 critérios estabelecidos. A paciente possui três critérios alterados para mulheres: 1) CA ≥ 88 cm (ela tem 90); 2) Triglicerídeos ≥ 150 mg/dL (ela tem 160); 3) HDL-c < 50 mg/dL (ela tem 45). A PA (≥ 130x85) e a Glicemia (≥ 110) não precisam estar obrigatoriamente alteradas, pois ela já fechou 3 critérios."
+            },
+            {
+                area: "Área 3: Endocrinologia e Metabolismo",
+                text: "Um motorista de 54 anos, obeso com distribuição de gordura visceral, apresenta queixas de fadiga crônica, poliúria noturna e manchas escuras e aveludadas na região cervical posterior (acantose nigricans). Seus exames revelam elevação importante no HOMA-IR (Homeostatic Model Assessment - Insulin Resistance) e níveis elevados de Peptídeo C. Com base na fisiopatologia dessa apresentação metabólica, o que esses achados indicam?",
+                options: [
+                    "A) O HOMA-IR elevado indica falência total das células beta pancreáticas, justificando os altos níveis de peptídeo C, que é um marcador de apoptose celular.",
+                    "B) A acantose nigricans e o HOMA-IR elevado são sinais de que os tecidos periféricos são resistentes à ação da insulina, mas o peptídeo C elevado sugere que o pâncreas ainda possui capacidade secretora compensatória.",
+                    "C) O paciente apresenta deficiência absoluta de insulina tipo 1, mediada pela via da Proteína Quinase C (PKC), requerendo insulinização plena imediata.",
+                    "D) A resistência à insulina diminui a lipólise no tecido adiposo, protegendo o fígado contra o acúmulo de ácidos graxos, o que descarta o risco de esteatose hepática.",
+                    "E) O HOMA-IR alto é o responsável direto pela hipoglicemia de jejum, sendo a principal causa da fadiga experimentada pelo motorista."
+                ],
+                correctIndex: 1,
+                comment: "A alternativa correta é a **B**. O HOMA-IR alto sinaliza que há forte resistência à insulina nos tecidos periféricos – estado confirmado clinicamente pela *acantose nigricans*. O peptídeo C é co-secretado com a insulina; se está alto, significa que as células beta do pâncreas ainda possuem capacidade funcional compensatória de produção, o que não ocorre num pâncreas falido."
+            },
+            {
+                area: "Área 3: Endocrinologia e Metabolismo",
+                text: "Uma paciente com Diabetes Mellitus tipo 2 de longa data evolui com piora acentuada da visão e parestesia em 'meia' nos membros inferiores, perdendo a sensibilidade protetora. O médico explica à residente que o dano crônico na microcirculação da paciente está ligado a vias metabólicas tóxicas ativadas pela hiperglicemia persistente. Assinale a alternativa que descreve corretamente um desses mecanismos fisiopatológicos clássicos nas complicações microvasculares diabéticas:",
+                options: [
+                    "A) A hiperglicemia inibe a conversão de glicose em sorbitol através da via do poliol, causando desidratação severa dos axônios nervosos.",
+                    "B) A ligação irreversível da glicose às proteínas da membrana basal forma Produtos de Glicação Avançada (AGEs), tornando os vasos mais espessos, rígidos e permeáveis, facilitando o surgimento de microaneurismas retinianos.",
+                    "C) A inibição do Sistema Renina-Angiotensina-Aldosterona intracelular pela glicose é o principal gatilho para a proteinúria maciça na nefropatia diabética incipiente.",
+                    "D) O acúmulo de citocinas anti-inflamatórias mediado pela via da Proteína Quinase C (PKC) protege o endotélio vascular, mas causa isquemia neural primária.",
+                    "E) O diabetes aumenta substancialmente a biodisponibilidade de óxido nítrico (NO), gerando vasodilatação excessiva e hiperperfusão contínua da retina, culminando em cegueira."
+                ],
+                correctIndex: 1,
+                comment: "A alternativa correta é a **B**. A hiperglicemia crônica ativa a produção de Produtos de Glicação Avançada (AGEs). A glicose se liga permanentemente a proteínas da membrana basal, tornando os vasos rígidos e espessos, danificando os capilares e originando os microaneurismas na retinopatia, além de piorar as demais complicações microvasculares. A letra A erra pois a via do poliol causa *acúmulo* de sorbitol e não inibição."
+            },
+            {
+                area: "Área 3: Endocrinologia e Metabolismo",
+                text: "Um paciente com Doença Renal Crônica (DRC) estágio G3b, hipertenso e diabético, é internado com queixa de letargia profunda e fadiga crônica incapacitante. A função renal (TFG) encontra-se em 40 mL/min/1,73m². A respeito do sintoma de 'fadiga crônica' frequentemente encontrado em pacientes com comorbidades metabólicas, cardiovasculares e renais, correlacione corretamente a doença com sua causa predominante:",
+                options: [
+                    "A) Na ICC, a fadiga é prioritariamente secundária ao acúmulo de escórias nitrogenadas (uremia), afetando o músculo esquelético.",
+                    "B) Na DRC, a fadiga está fortemente associada à anemia (devido à deficiência na produção de eritropoietina) e ao acúmulo tóxico de substâncias urêmicas.",
+                    "C) No DM2 descompensado, a fadiga é rara e só ocorre se houver hipoglicemia iatrogênica induzida pelo uso de Inibidores da SGLT2.",
+                    "D) Na DPOC, astenia grave é causada pela redução do trabalho respiratório diafragmático e alcalose respiratória crônica.",
+                    "E) Na Síndrome Metabólica e Obesidade, a fadiga decorre unicamente da sobrecarga mecânica articular, não havendo influência do estado inflamatório sistêmico."
+                ],
+                correctIndex: 1,
+                comment: "A alternativa correta é a **B**. Na Doença Renal Crônica (DRC), os principais impulsionadores do cansaço e astenia severos são a anemia da doença crônica (pela deficiência endócrina de produção de eritropoietina pelos rins doentes) combinada ao componente tóxico-inflamatório (encefalopatia urêmica leve secundária ao acúmulo de escórias nitrogenadas)."
+            },
+            {
+                area: "Área 3: Endocrinologia e Metabolismo",
+                text: "Um paciente diagnosticado com esporotricose cutâneo-linfática possui histórico pregresso de obesidade severa, diabetes mal controlado e Esteatose Hepática associada à disfunção metabólica (MASLD) grau II, com enzimas hepáticas (TGO e TGP) cronicamente elevadas (cerca de 2 vezes o limite superior). O infectologista opta por tratar a infecção fúngica, mas alerta a equipe sobre o elevado risco no manejo medicamentoso. O medicamento de escolha para esporotricose e a justificativa para o risco neste paciente são, respectivamente:",
+                options: [
+                    "A) Anfotericina B; risco de disfunção tubular renal, que exacerbará a esteatose hepática existente.",
+                    "B) Iodeto de potássio; risco aumentado de supressão da medula óssea induzida pela MASLD prévia.",
+                    "C) Itraconazol; trata-se de um azólico com metabolismo estritamente hepático (via citocromo P450), apresentando risco significativo de hepatotoxicidade (DILI), especialmente em fígados previamente acometidos por esteatose.",
+                    "D) Fluconazol; risco de hipoglicemia refratária devido à interação direta com os receptores de insulina no tecido adiposo.",
+                    "E) Amoxicilina com Clavulanato; risco de hepatite autoimune deflagrada pela eliminação biliar do clavulanato."
+                ],
+                correctIndex: 2,
+                comment: "A alternativa correta é a **C**. O Itraconazol é a primeira escolha para esporotricose. No entanto, é metabolizado pelo citocromo P450 hepático (CYP3A4). Em pacientes com função hepática comprometida ou esteatose hepática/MASLD (como evidenciado pela elevação crônica de transaminases), o risco de injúria hepática induzida por drogas (DILI) aumenta substancialmente e requer monitoramento vigoroso."
+            },
+            {
+                area: "Área 3: Endocrinologia e Metabolismo",
+                text: "Paciente do sexo masculino, 48 anos, com IMC de 36 kg/m² e Diabetes Mellitus tipo 2, queixa-se de drástica redução da libido e disfunção erétil de difícil controle. Ao analisar a relação da obesidade e do diabetes com as disfunções sexuais apresentadas pelo paciente, assinale a afirmativa fisiopatológica correta:",
+                options: [
+                    "A) O excesso de tecido adiposo inibe totalmente a produção de leptina, estimulando diretamente o eixo hipotálamo-hipófise e causando um hipogonadismo hipergonadotrófico funcional.",
+                    "B) A disfunção erétil no DM2 decorre do aumento maciço da biodisponibilidade de óxido nítrico (NO), que gera relaxamento excessivo, mas desorganizado, dos corpos cavernosos.",
+                    "C) Na obesidade, o excesso de tecido adiposo rico na enzima aromatase aumenta a conversão de testosterona em estradiol, inibindo o eixo hipotálamo-hipófise e reduzindo a libido (hipogonadismo funcional).",
+                    "D) O diabetes afeta a inervação autonômica provocando hipertonia parassimpática sustentada, o que fisiologicamente impossibilita o início da ereção peniana.",
+                    "E) A resistência insulínica bloqueia a ação periférica dos andrógenos nos receptores testiculares, sem alterar a secreção central de gonadotrofinas."
+                ],
+                correctIndex: 2,
+                comment: "A alternativa correta é a **C**. A fisiopatologia da redução da libido na obesidade tem relação com o componente endócrino do tecido adiposo: a enzima aromatase, abundante na gordura visceral, capta e converte a testosterona em estradiol. O excesso estrogênico e o feedback da leptina inibem o eixo hipotálamo-hipófise de liberar gonadotrofinas, configurando um hipogonadismo funcional. Além disso, a disfunção erétil no diabetes agrava-se pela baixa disponibilidade de óxido nítrico e por danos na inervação autonômica."
+            }
+        ];
+
+        let score = 0;
+
+        function formatCommentText(text) {
+            // Converte texto entre ** ** em negrito
+            return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+
+            questions.forEach((q, index) => {
+                // Cria o card da questão
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-8";
+                card.id = `question-card-${index}`;
+
+                // Header da questão
+                const header = document.createElement('div');
+                header.className = "mb-4 border-b border-slate-100 pb-3";
+                header.innerHTML = `
+                    <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full mb-3">${q.area}</span>
+                    <h2 class="text-lg font-bold text-slate-800">Questão ${index + 1}</h2>
+                `;
+                card.appendChild(header);
+
+                // Enunciado
+                const text = document.createElement('p');
+                text.className = "text-slate-700 mb-6 leading-relaxed whitespace-pre-line";
+                text.innerText = q.text;
+                card.appendChild(text);
+
+                // Opções
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = "flex flex-col gap-3 mb-6";
+
+                q.options.forEach((optText, optIndex) => {
+                    const label = document.createElement('label');
+                    label.className = "flex items-start p-4 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition-colors option-label";
+                    label.id = `label-q${index}-opt${optIndex}`;
+                    
+                    const input = document.createElement('input');
+                    input.type = "radio";
+                    input.name = `question-${index}`;
+                    input.value = optIndex;
+                    input.className = "mt-1 mr-3 w-4 h-4 text-blue-600 focus:ring-blue-500 radio-custom cursor-pointer";
+                    
+                    // Atualiza estilos do label quando selecionado
+                    input.addEventListener('change', () => {
+                        const labels = optionsContainer.querySelectorAll('.option-label');
+                        labels.forEach(l => {
+                            l.classList.remove('border-blue-500', 'bg-blue-50');
+                            l.classList.add('border-slate-200');
+                        });
+                        label.classList.remove('border-slate-200');
+                        label.classList.add('border-blue-500', 'bg-blue-50');
+                    });
+
+                    const spanText = document.createElement('span');
+                    spanText.className = "text-slate-700 font-medium";
+                    spanText.innerText = optText;
+
+                    label.appendChild(input);
+                    label.appendChild(spanText);
+                    optionsContainer.appendChild(label);
+                });
+                card.appendChild(optionsContainer);
+
+                // Botão e Feedback
+                const btnContainer = document.createElement('div');
+                const btn = document.createElement('button');
+                btn.className = "bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg transition-colors shadow-sm w-full sm:w-auto";
+                btn.innerText = "Ver Resposta";
+                btnContainer.appendChild(btn);
+
+                const feedbackArea = document.createElement('div');
+                feedbackArea.className = "hidden mt-6 p-5 rounded-lg border text-sm leading-relaxed fade-in";
+                feedbackArea.id = `feedback-${index}`;
+                
+                btn.addEventListener('click', () => {
+                    const selected = document.querySelector(`input[name="question-${index}"]:checked`);
+                    
+                    if (!selected) {
+                        alert("Por favor, selecione uma alternativa antes de ver a resposta.");
+                        return;
+                    }
+
+                    const selectedIndex = parseInt(selected.value);
+                    const isCorrect = selectedIndex === q.correctIndex;
+
+                    // Desabilita radios após responder
+                    const allRadios = optionsContainer.querySelectorAll('input[type="radio"]');
+                    allRadios.forEach(r => r.disabled = true);
+                    btn.style.display = 'none'; // esconde o botão
+
+                    // Estiliza as alternativas
+                    const correctLabel = document.getElementById(`label-q${index}-opt${q.correctIndex}`);
+                    correctLabel.classList.add('correct-answer');
+
+                    if (!isCorrect) {
+                        const wrongLabel = document.getElementById(`label-q${index}-opt${selectedIndex}`);
+                        wrongLabel.classList.add('wrong-answer');
+                    } else {
+                        score++;
+                        document.getElementById('score-display').innerText = score;
+                    }
+
+                    // Exibe comentário
+                    feedbackArea.style.display = "block";
+                    feedbackArea.classList.remove("hidden");
+                    
+                    const statusBadge = isCorrect 
+                        ? `<span class="inline-block px-2 py-1 bg-green-100 text-green-800 rounded font-bold mb-2">✓ Correto</span>`
+                        : `<span class="inline-block px-2 py-1 bg-red-100 text-red-800 rounded font-bold mb-2">✗ Incorreto</span>`;
+
+                    feedbackArea.classList.add(isCorrect ? "bg-green-50" : "bg-slate-50");
+                    feedbackArea.classList.add(isCorrect ? "border-green-200" : "border-slate-200");
+
+                    feedbackArea.innerHTML = `
+                        ${statusBadge}
+                        <h4 class="font-bold text-slate-800 mb-2">Comentário:</h4>
+                        <p class="text-slate-700">${formatCommentText(q.comment)}</p>
+                    `;
+                });
+
+                card.appendChild(btnContainer);
+                card.appendChild(feedbackArea);
+
+                container.appendChild(card);
+            });
+        }
+
+        // Inicializa o app
+        document.addEventListener('DOMContentLoaded', renderQuiz);
+    </script>
+</body>
+</html>
